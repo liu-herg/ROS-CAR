@@ -1,0 +1,25 @@
+<launch>
+  <arg name="image_topic" default="/camera/image_raw" />
+  <arg name="result_topic" default="/data_shunt/result" />
+  <arg name="device" default="cuda:0" />
+  <arg name="confidence_threshold" default="0.99999" />
+  <arg name="frame_skip" default="2" />
+  <arg name="top_k" default="5" />
+  <arg name="cloud_large_url" default="" />
+  <arg name="cloud_timeout" default="10.0" />
+  <arg name="force_cloud" default="false" />
+  <arg name="class_labels" default="" />
+
+  <node pkg="data_shunt_ros" type="ros1_data_shunt_node.py" name="data_shunt_node" output="screen">
+    <param name="image_topic" value="$(arg image_topic)" />
+    <param name="result_topic" value="$(arg result_topic)" />
+    <param name="device" value="$(arg device)" />
+    <param name="confidence_threshold" value="$(arg confidence_threshold)" />
+    <param name="frame_skip" value="$(arg frame_skip)" />
+    <param name="top_k" value="$(arg top_k)" />
+    <param name="cloud_large_url" value="$(arg cloud_large_url)" />
+    <param name="cloud_timeout" value="$(arg cloud_timeout)" />
+    <param name="force_cloud" value="$(arg force_cloud)" />
+    <param name="class_labels" value="$(arg class_labels)" />
+  </node>
+</launch>

@@ -1,0 +1,11 @@
+numpy
+pillow
+opencv-python
+ftfy
+regex
+tqdm
+scipy
+scikit-learn
+pandas
+thop
+requests

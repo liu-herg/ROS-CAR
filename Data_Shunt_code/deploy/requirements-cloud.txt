@@ -1,0 +1,8 @@
+flask
+numpy
+pillow
+torch
+torchvision
+ftfy
+regex
+tqdm
