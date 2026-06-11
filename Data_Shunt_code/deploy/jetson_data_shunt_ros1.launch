@@ -1,0 +1,29 @@
+<launch>
+  <arg name="image_topic" default="/camera/image_raw" />
+  <arg name="result_topic" default="/data_shunt/result" />
+  <arg name="model1_path" default="/home/nvidia/data-shunt/models/yolov8n_fp16.engine" />
+  <arg name="model2_path" default="/home/nvidia/data-shunt/models/yolov8n_2_fp16.engine" />
+  <arg name="threshold" default="0.50" />
+  <arg name="stage2_threshold" default="0.50" />
+  <arg name="candidate_threshold" default="0.001" />
+  <arg name="cloud_url" default="" />
+  <arg name="cloud_timeout" default="10.0" />
+  <arg name="frame_skip" default="0" />
+  <arg name="top_k" default="5" />
+  <arg name="class_labels" default="" />
+
+  <node pkg="data_shunt_ros" type="ros1_jetson_shunt_node.py" name="jetson_data_shunt_node" output="screen">
+    <param name="image_topic" value="$(arg image_topic)" />
+    <param name="result_topic" value="$(arg result_topic)" />
+    <param name="model1_path" value="$(arg model1_path)" />
+    <param name="model2_path" value="$(arg model2_path)" />
+    <param name="threshold" value="$(arg threshold)" />
+    <param name="stage2_threshold" value="$(arg stage2_threshold)" />
+    <param name="candidate_threshold" value="$(arg candidate_threshold)" />
+    <param name="cloud_url" value="$(arg cloud_url)" />
+    <param name="cloud_timeout" value="$(arg cloud_timeout)" />
+    <param name="frame_skip" value="$(arg frame_skip)" />
+    <param name="top_k" value="$(arg top_k)" />
+    <param name="class_labels" value="$(arg class_labels)" />
+  </node>
+</launch>

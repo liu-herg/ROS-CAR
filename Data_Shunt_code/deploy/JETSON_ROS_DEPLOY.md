@@ -1,5 +1,13 @@
 # Jetson Nano ROS 部署 Data-Shunt
 
+cd /home/cso/data-shunt/deploy
+chmod +x run_jetson_data_shunt.sh
+./run_jetson_data_shunt.sh once
+
+
+
+
+
 本目录把原始 Data-Shunt 论文代码封装成 ROS1 图像识别节点。它不是 SLAM 或导航节点，而是订阅相机图像，先在小车端用小模型推理，低置信度时再把图像发给云端 CLIP 大模型，并发布分类结果。
 
 ## 1. 推荐运行方式
